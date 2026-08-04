@@ -1,0 +1,199 @@
+/* ============================================================
+   AKAR NUSANTARA — admin.css
+   Styling panel admin (dipakai bareng style.css)
+   ============================================================ */
+
+.admin-body{
+  background: var(--hijau-tua);
+  color: var(--teks-terang);
+  min-height: 100vh;
+}
+
+/* ---- gerbang PIN ---- */
+.admin-gerbang{
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.admin-gerbang__kotak{
+  width: 100%;
+  max-width: 340px;
+  padding: 36px 28px;
+  border-radius: var(--radius);
+  text-align: center;
+}
+.admin-gerbang__kotak h1{ font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 8px; }
+.admin-gerbang__kotak p{ opacity: .75; font-size: .9rem; margin-bottom: 18px; }
+.admin-gerbang__kotak input{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--garis);
+  background: rgba(246,240,226,0.06);
+  color: var(--teks-terang);
+  margin-bottom: 14px;
+  font-size: 1rem;
+  text-align: center;
+  letter-spacing: 2px;
+}
+.admin-error{ color: #e08a7d; font-size: .85rem; margin-top: 10px; }
+
+/* ---- layout utama ---- */
+.admin-wrap{
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+.admin-topbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--garis);
+}
+.admin-topbar h1{ font-family: var(--font-display); font-size: 1.4rem; }
+.admin-topbar p{ opacity: .65; font-size: .85rem; margin-top: 4px; }
+
+.admin-status{
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(211,162,76,0.18);
+  border: 1px solid rgba(211,162,76,0.4);
+  margin-bottom: 20px;
+  font-size: .9rem;
+}
+.admin-status.error{ background: rgba(224,138,125,0.18); border-color: rgba(224,138,125,0.5); }
+
+.admin-section{
+  background: rgba(246,240,226,0.04);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  padding: 26px;
+  margin-bottom: 24px;
+}
+.admin-section h2{ font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 6px; }
+.admin-hint{ opacity: .6; font-size: .85rem; margin-bottom: 16px; }
+
+.admin-section label{
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+  opacity: .8;
+  margin-bottom: 14px;
+}
+.admin-grid-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.admin-section input[type="text"],
+.admin-section input[type="password"],
+.admin-section textarea{
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--garis);
+  background: rgba(246,240,226,0.06);
+  color: var(--teks-terang);
+  font-family: var(--font-body);
+  font-size: .92rem;
+  resize: vertical;
+}
+.admin-section input[type="file"]{
+  display: block;
+  margin-top: 6px;
+  font-size: .82rem;
+}
+
+.admin-foto-field{ margin-bottom: 18px; }
+.admin-foto-label{ display: block; font-size: .82rem; font-weight: 600; opacity: .8; margin-bottom: 8px; }
+.admin-foto-preview{
+  width: 140px; height: 140px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(246,240,226,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.admin-foto-preview img{ width: 100%; height: 100%; object-fit: cover; }
+.admin-foto-preview svg{ width: 30px; height: 30px; fill: var(--teks-terang); opacity: .35; }
+
+.admin-fieldset{
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.admin-fieldset__judul{
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+  color: var(--emas-terang);
+}
+.admin-fieldset .admin-foto-row{
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.admin-dok-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.admin-dok-item{
+  position: relative;
+  aspect-ratio: 1/1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(246,240,226,0.08);
+}
+.admin-dok-item img{ width: 100%; height: 100%; object-fit: cover; }
+.admin-dok-item button{
+  position: absolute;
+  top: 6px; right: 6px;
+  background: rgba(22,48,42,0.85);
+  color: var(--teks-terang);
+  border: none;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: .72rem;
+  cursor: pointer;
+}
+.admin-dok-item button:hover{ background: var(--tanah-liat); }
+
+.admin-section > button.btn{ margin-top: 6px; }
+
+.ulasan-admin-item{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--garis);
+  font-size: .85rem;
+}
+.ulasan-admin-item button{
+  background: transparent;
+  color: #e08a7d;
+  border: 1px solid rgba(224,138,125,0.4);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: .75rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ulasan-admin-item button:hover{ background: rgba(224,138,125,0.15); }
+
+@media (max-width: 640px){
+  .admin-grid-2{ grid-template-columns: 1fr; }
+  .admin-topbar{ flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title id="judul-tab">Biodata — Akar Nusantara</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="biodata">
+  <div class="biodata__kembali">
+    <a href="index.html#anggota">← Kembali ke halaman utama</a>
+  </div>
+
+  <div class="biodata__kartu">
+    <div class="biodata__header">
+      <div id="biodata-foto" class="biodata__foto placeholder-photo"></div>
+      <h1 id="biodata-nama">Memuat...</h1>
+      <p id="biodata-peran"></p>
+    </div>
+
+    <div class="biodata__isi" id="biodata-isi">
+      <!-- diisi oleh biodata.js -->
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="content-data.js"></script>
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const id = parseInt(params.get("id"), 10) || 0;
+  const k = await ambilKonten();
+  const a = k.anggota[id] || k.anggota[0];
+
+  document.getElementById("judul-tab").textContent = "Biodata — " + a.nama + " | " + k.judul1 + " " + k.judul2;
+  document.title = document.getElementById("judul-tab").textContent;
+
+  document.getElementById("biodata-foto").innerHTML = htmlFoto(a.foto, a.nama, SVG_ORANG);
+  document.getElementById("biodata-nama").textContent = a.nama;
+  document.getElementById("biodata-peran").textContent = a.peran + " — " + k.judul1 + " " + k.judul2;
+
+  function blok(judul, isi, full) {
+    if (!isi) return "";
+    return `<div class="biodata__blok${full ? " biodata__blok--full" : ""}"><h4>${judul}</h4><p>${isi}</p></div>`;
+  }
+
+  document.getElementById("biodata-isi").innerHTML =
+    blok("Kelas", a.kelas) +
+    blok("Tempat, Tanggal Lahir", a.ttl) +
+    blok("Peran di Kelompok", a.peranDetail) +
+    blok("Hobi", a.hobi) +
+    blok("Kontak", a.kontak) +
+    blok("Media Sosial", a.medsos) +
+    blok("Tentang Saya", a.tentang, true) +
+    (a.moto ? `<div class="biodata__moto">"${a.moto}"</div>` : "");
+})();
+</script>
+</body>
+</html>

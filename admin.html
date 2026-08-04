@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Admin — Akar Nusantara</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+<!-- ===== Gerbang PIN ===== -->
+<div id="gerbang-pin" class="admin-gerbang">
+  <div class="admin-gerbang__kotak glass">
+    <h1>Masuk Admin</h1>
+    <p>Masukkan PIN admin buat lanjut.</p>
+    <input type="password" id="input-pin" placeholder="PIN" autocomplete="off">
+    <button id="btn-masuk" class="btn btn--primary">Masuk</button>
+    <p id="pin-error" class="admin-error" hidden>PIN salah, coba lagi.</p>
+  </div>
+</div>
+
+<!-- ===== Konten Admin ===== -->
+<div id="admin-app" class="admin-wrap" hidden>
+
+  <header class="admin-topbar">
+    <div>
+      <h1>Panel Admin — <span id="topbar-judul">Akar Nusantara</span></h1>
+      <p>Semua perubahan di sini langsung tampil di web utama.</p>
+    </div>
+    <a href="index.html" target="_blank" class="btn btn--ghost">Buka Web Utama ↗</a>
+  </header>
+
+  <div id="status-global" class="admin-status" hidden></div>
+
+  <!-- ===== IDENTITAS SITUS ===== -->
+  <section class="admin-section">
+    <h2>Identitas Situs</h2>
+    <p class="admin-hint">Judul brand (dua warna), judul tab browser, slogan, keterangan, link infografis, dan logo.</p>
+
+    <div class="admin-grid-2">
+      <label>Nama Brand — bagian 1 (putih)
+        <input type="text" id="f-judul1">
+      </label>
+      <label>Nama Brand — bagian 2 (emas)
+        <input type="text" id="f-judul2">
+      </label>
+    </div>
+
+    <label>Judul di Tab Browser
+      <input type="text" id="f-judulTab">
+    </label>
+
+    <label>Slogan
+      <input type="text" id="f-slogan">
+    </label>
+
+    <label>Keterangan (di bawah slogan)
+      <input type="text" id="f-meta">
+    </label>
+
+    <label>Link "Lihat Infografis Lengkap" (Canva / Drive / dll)
+      <input type="text" id="f-infografis" placeholder="https://...">
+    </label>
+
+    <div class="admin-foto-field">
+      <span class="admin-foto-label">Logo</span>
+      <div id="prev-logo" class="admin-foto-preview"></div>
+      <input type="file" id="file-logo" accept="image/*">
+    </div>
+
+    <button class="btn btn--primary" id="simpan-identitas">Simpan Identitas Situs</button>
+  </section>
+
+  <!-- ===== PRODUK UTAMA ===== -->
+  <section class="admin-section">
+    <h2>Produk Utama (Sub 1)</h2>
+    <div class="admin-foto-field">
+      <span class="admin-foto-label">Foto Produk Utama</span>
+      <div id="prev-pu-foto" class="admin-foto-preview"></div>
+      <input type="file" id="file-pu-foto" accept="image/*">
+    </div>
+    <label>Judul
+      <input type="text" id="f-pu-judul">
+    </label>
+    <label>Paragraf 1
+      <textarea id="f-pu-p1" rows="3"></textarea>
+    </label>
+    <label>Paragraf 2
+      <textarea id="f-pu-p2" rows="3"></textarea>
+    </label>
+    <button class="btn btn--primary" id="simpan-produk-utama">Simpan Produk Utama</button>
+  </section>
+
+  <!-- ===== HERBAL (diisi JS) ===== -->
+  <section class="admin-section">
+    <h2>Daftar Tanaman Herbal &amp; Produk</h2>
+    <p class="admin-hint">4 tanaman herbal, masing-masing punya foto tanaman, foto produk, dan penjelasan.</p>
+    <div id="herbal-form-list"></div>
+  </section>
+
+  <!-- ===== DOKUMENTASI (diisi JS) ===== -->
+  <section class="admin-section">
+    <h2>Galeri Dokumentasi (Sub 2)</h2>
+    <p class="admin-hint">Upload sebanyak apapun foto yang kamu mau — jumlah di web utama otomatis mengikuti.</p>
+    <div id="dok-list" class="admin-dok-grid"></div>
+    <label>Tambah foto dokumentasi (bisa pilih banyak sekaligus)
+      <input type="file" id="file-dok-tambah" accept="image/*" multiple>
+    </label>
+    <p id="dok-status" class="admin-hint"></p>
+  </section>
+
+  <!-- ===== ANGGOTA (diisi JS) ===== -->
+  <section class="admin-section">
+    <h2>Anggota Kelompok (Sub 3)</h2>
+    <p class="admin-hint">Foto, kartu depan/belakang di web utama, dan biodata lengkap tiap anggota.</p>
+    <div id="anggota-form-list"></div>
+  </section>
+
+  <section class="admin-section">
+    <h2>Ulasan Masuk</h2>
+    <p class="admin-hint">Daftar ulasan dari pengunjung. Bisa dihapus kalau ada yang gak pantas.</p>
+    <div id="ulasan-admin-list"></div>
+  </section>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="content-data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
